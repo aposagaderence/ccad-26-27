@@ -28,14 +28,14 @@ class UpdatePassengerRequest extends FormRequest
 
         return [
             'passenger_passport' => [
-    'required',
-    'string',
-    'max:255',
-    'regex:/^[0-9]+$/',
-    Rule::unique('passengers', 'passenger_passport')->ignore(
-        $passenger instanceof Passenger ? $passenger->id : $passenger
-    ),
-],
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[0-9]+$/',
+                Rule::unique('passengers', 'passenger_passport')->ignore(
+                    $passenger instanceof Passenger ? $passenger->id : $passenger
+                ),
+            ],
             'passenger_name' => ['required', 'string', 'max:255'],
         ];
     }

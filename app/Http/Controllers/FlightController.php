@@ -15,7 +15,11 @@ class FlightController extends Controller
     public function index()
     {
         return Inertia::render('flights/index', [
-            'records' => Flight::withCount('baggageItems')->orderBy('flight_code')->get(),
+            'records' => Flight::query()
+                ->select(['id', 'flight_code'])
+                ->withCount('baggageItems')
+                ->orderBy('flight_code')
+                ->get(),
         ]);
     }
 

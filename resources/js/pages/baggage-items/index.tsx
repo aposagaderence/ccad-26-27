@@ -148,11 +148,13 @@ export default function BaggageItemsIndex({ baggageItems, passengers, flights }:
                         {form.errors.flight_id && <p className="text-destructive text-sm">{form.errors.flight_id}</p>}
                     </div>
                     <div className="grid gap-2">
-                        <Label htmlFor="bag_tag_number">Bag tag number</Label>
+                        <Label htmlFor="bag_tag_number">Bag tag number (digits only)</Label>
                         <Input
                             id="bag_tag_number"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
                             value={form.data.bag_tag_number}
-                            onChange={(event) => form.setData('bag_tag_number', event.target.value)}
+                            onChange={(event) => form.setData('bag_tag_number', event.target.value.replace(/\D/g, ''))}
                         />
                         {form.errors.bag_tag_number && <p className="text-destructive text-sm">{form.errors.bag_tag_number}</p>}
                     </div>

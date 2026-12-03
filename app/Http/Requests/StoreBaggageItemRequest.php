@@ -30,8 +30,8 @@ class StoreBaggageItemRequest extends FormRequest
                 'required', 'integer', 'exists:flights,id',
             ],
             'bag_tag_number' => [
-                'required', 'numeric', 'max:50',
-                'regex:/^[A-Za-z0-9-]+$/',
+                'required', 'string', 'max:50',
+                'regex:/^[0-9]+$/',
                 'unique:baggage_items,bag_tag_number',
             ],
             'bag_weight_kg' => [
@@ -46,7 +46,7 @@ class StoreBaggageItemRequest extends FormRequest
             'passenger_id.exists' => 'The selected passenger does not exist.',
             'flight_id.exists' => 'The selected flight does not exist.',
             'bag_tag_number.unique' => 'This bag tag is already registered.',
-            'bag_tag_number.regex' => 'The bag tag may contain only letters, numbers, and hyphens.',
+            'bag_tag_number.regex' => 'The bag tag may contain only numbers.',
             'bag_weight_kg.gt' => 'Bag weight must be greater than zero.',
         ];
     }

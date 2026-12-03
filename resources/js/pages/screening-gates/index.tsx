@@ -17,7 +17,7 @@ export default function ScreeningGatesIndex({ records }: { records: ScreeningGat
                 title="Screening Gates"
                 description="Manage gates used when screening baggage."
                 records={records}
-                fields={[{ key: 'gate_code', label: 'Gate code', placeholder: 'e.g. GATE-1' }]}
+                fields={[{ key: 'gate_code', label: 'Gate code', placeholder: '' }]}
                 countKey="screening_logs_count"
                 countLabel="Screenings"
                 storeUrl={route('screening-gates.store')}

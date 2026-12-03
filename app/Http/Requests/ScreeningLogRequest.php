@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreScreeningLogRequest extends FormRequest
+class ScreeningLogRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -16,23 +16,33 @@ class StoreScreeningLogRequest extends FormRequest
     {
         return [
             'baggage_item_id' => [
-                'required', 'integer', 'exists:baggage_items,id',
+                'required',
+                'integer',
+                'exists:baggage_items,id',
             ],
             'screening_gate_id' => [
-                'required', 'integer', 'exists:screening_gates,id',
+                'required',
+                'integer',
+                'exists:screening_gates,id',
             ],
             'screener_officer' => [
-                'required', 'string', 'max:150',
+                'required',
+                'string',
+                'max:150',
             ],
             'screening_result' => [
-                'required', Rule::in(['Passed', 'Failed']),
+                'required',
+                Rule::in(['Passed', 'Failed']),
             ],
             'flagged_reason' => [
-                'nullable', 'required_if:screening_result,Failed',
-                'string', 'max:2000',
+                'nullable',
+                'required_if:screening_result,Failed',
+                'string',
+                'max:2000',
             ],
             'clearance_status' => [
-                'sometimes', Rule::in(['Pending', 'Cleared', 'Held']),
+                'sometimes',
+                Rule::in(['Pending', 'Cleared', 'Held']),
             ],
         ];
     }

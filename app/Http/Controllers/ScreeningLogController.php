@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreScreeningLogRequest;
-use App\Http\Requests\UpdateScreeningLogRequest;
+use App\Http\Requests\ScreeningLogRequest;
 use App\Models\BaggageItem;
 use App\Models\ScreeningGate;
 use App\Models\ScreeningLog;
@@ -26,7 +25,7 @@ class ScreeningLogController extends Controller
 
         return Inertia::render('screening-logs/index', [
             'screeningLogs' => $logs,
-            'baggageItems' => BaggageItem::with('passenger')
+            'baggageItems' => BaggageItem::with('passenger:id,passenger_name')
                 ->orderBy('bag_tag_number')
                 ->get(['id', 'bag_tag_number', 'bag_weight_kg', 'passenger_id']),
             'screeningGates' => ScreeningGate::select('id', 'gate_code')
@@ -39,7 +38,7 @@ class ScreeningLogController extends Controller
         return to_route('screening-logs.index');
     }
 
-    public function store(StoreScreeningLogRequest $request)
+    public function store(ScreeningLogRequest $request)
     {
         $this->service->create(
             $request->validated()
@@ -49,7 +48,7 @@ class ScreeningLogController extends Controller
             ->with('success', 'Screening log created successfully.');
     }
 
-    public function update(UpdateScreeningLogRequest $request, ScreeningLog $screeningLog)
+    public function update(ScreeningLogRequest $request, ScreeningLog $screeningLog)
     {
         $this->service->update($screeningLog, $request->validated());
 

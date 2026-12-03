@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class BaggageItemService
 {
+    // create a class or methods for sanitization
     public function create(array $data): BaggageItem
     {
         return DB::transaction(function () use ($data) {

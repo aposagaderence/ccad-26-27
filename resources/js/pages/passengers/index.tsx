@@ -20,7 +20,6 @@ export default function PassengersIndex({ records }: { records: PassengerRecord[
                 records={records}
                 fields={[
                     { key: 'passenger_name', label: 'Passenger name', placeholder: 'Full name' },
-                    { key: 'passenger_passport', label: 'Passport number', placeholder: 'Passport number' },
                 ]}
                 countKey="baggage_items_count"
                 countLabel="Bags"
@@ -29,6 +28,5 @@ export default function PassengersIndex({ records }: { records: PassengerRecord[
             />
         </AppLayout>
 
-        
     );
 }

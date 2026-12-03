@@ -28,20 +28,29 @@ class UpdateBaggageItemRequest extends FormRequest
 
         return [
             'passenger_id' => [
-                'required', 'integer', 'exists:passengers,id',
+                'required',
+                'integer',
+                'exists:passengers,id',
             ],
             'flight_id' => [
-                'required', 'integer', 'exists:flights,id',
+                'required',
+                'integer',
+                'exists:flights,id',
             ],
             'bag_tag_number' => [
-                'required', 'string', 'max:50',
-                'regex:/^[A-Za-z0-9-]+$/',
+                'required',
+                'string',
+                'max:50',
+                'regex:/^[0-9]+$/',
                 Rule::unique('baggage_items', 'bag_tag_number')->ignore(
                     $baggageItem instanceof BaggageItem ? $baggageItem->id : $baggageItem
                 ),
             ],
             'bag_weight_kg' => [
-                'required', 'numeric', 'gt:0', 'max:999999.99',
+                'required',
+                'numeric',
+                'gt:0',
+                'max:999999.99',
             ],
         ];
     }
@@ -50,6 +59,7 @@ class UpdateBaggageItemRequest extends FormRequest
     {
         return [
             'bag_tag_number.unique' => 'This bag tag is already registered.',
+            'bag_tag_number.regex' => 'The bag tag may contain only numbers.',
             'bag_weight_kg.gt' => 'Bag weight must be greater than zero.',
         ];
     }

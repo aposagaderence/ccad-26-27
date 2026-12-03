@@ -18,11 +18,20 @@ class BaggageItemController extends Controller
 
     public function index()
     {
-        $baggage = BaggageItem::with([
-            'passenger',
-            'flight',
-            'screeningLogs',
-        ])->latest()->get();
+        $baggage = BaggageItem::query()
+            ->select([
+                'id',
+                'passenger_id',
+                'flight_id',
+                'bag_tag_number',
+                'bag_weight_kg',
+            ])
+            ->with([
+                'passenger:id,passenger_name,passenger_passport',
+                'flight:id,flight_code',
+            ])
+            ->latest()
+            ->get();
 
         return Inertia::render('baggage-items/index', [
             'baggageItems' => $baggage,

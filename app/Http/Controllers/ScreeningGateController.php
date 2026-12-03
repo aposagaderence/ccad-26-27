@@ -15,7 +15,11 @@ class ScreeningGateController extends Controller
     public function index()
     {
         return Inertia::render('screening-gates/index', [
-            'records' => ScreeningGate::withCount('screeningLogs')->orderBy('gate_code')->get(),
+            'records' => ScreeningGate::query()
+                ->select(['id', 'gate_code'])
+                ->withCount('screeningLogs')
+                ->orderBy('gate_code')
+                ->get(),
         ]);
     }
 

@@ -15,7 +15,11 @@ class PassengerController extends Controller
     public function index()
     {
         return Inertia::render('passengers/index', [
-            'records' => Passenger::withCount('baggageItems')->orderBy('passenger_name')->get(),
+            'records' => Passenger::query()
+                ->select(['id', 'passenger_passport', 'passenger_name'])
+                ->withCount('baggageItems')
+                ->orderBy('passenger_name')
+                ->get(),
         ]);
     }
 
